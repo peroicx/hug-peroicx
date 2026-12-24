@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+    color: #77334f;
+}
+
+.app {
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    margin: 20px 0;
+    background: white;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px #dca5ba55;
+}
+
+h1 {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 32px;
+}
+
+#subtitle {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+.languages {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 20px 0 10px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 15px;
+    padding: 12px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.languages button {
+    background: #ffe0ec;
+    color: #77334f;
+}
+
+.languages button.active {
+    background: #d94f80;
+    color: white;
+}
+
+#sound-toggle {
+    background: #ffe0ec;
+    color: #77334f;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.actions {
+    display: grid;
+    gap: 10px;
+}
+
+.actions button {
+    background: #f8d3e2;
+    color: #77334f;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.action-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.action-status {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.actions button.waiting {
+    background: #f4bdd2;
+}
+
+.actions button.completed {
+    background: #efb1c9;
+}
+
+#status {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.local-note {
+    margin-top: 15px;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* Программистская стилистика */
+
+body.code {
+    background: #10141d;
+    color: #e5c4db;
+    font-family: Consolas, monospace;
+}
+
+body.code .app {
+    background: #202633;
+}
+
+body.code .actions button {
+    background: #343c4d;
+    color: #f5a9c5;
+}
+
+body.code .languages button,
+body.code #sound-toggle {
+    background: #343c4d;
+    color: #f5a9c5;
+}
+
+body.code .languages button.active {
+    background: #d94f80;
+    color: white;
+}
+
+body.code .actions button.waiting {
+    background: #494052;
+}
+
+body.code .actions button.completed {
+    background: #574458;
+}
+
+/* Китайская стилистика */
+
+body.zh {
+    background: #fff1df;
+    color: #a52a2a;
+}
+
+body.zh .actions button {
+    background: #f8d5ad;
+    color: #8d2929;
+}
+
+body.zh .languages button,
+body.zh #sound-toggle {
+    background: #f8d5ad;
+    color: #8d2929;
+}
+
+body.zh .languages button.active {
+    background: #b83a30;
+    color: white;
+}
+
+body.zh .actions button.waiting {
+    background: #f0c18f;
+}
+
+body.zh .actions button.completed {
+    background: #eeb17b;
+}
+
+/* Расположение эффекта */
+
+#effect {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* PNG-картинки с котиками */
+
+.effect-image {
+    display: block;
+    width: min(280px, 70vw);
+    height: auto;
+    max-height: 45vh;
+    object-fit: contain;
+    pointer-events: none;
+    animation: catEffect 1.8s ease-out forwards;
+}
+
+/* Анимация появления котиков */
+
+@keyframes catEffect {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1) translateY(-30px);
+    }
+}
+
+/* Адаптация под телефоны */
+
+@media (max-width: 400px) {
+    .app {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* Уменьшение движения */
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    .effect-image {
+        animation-duration: 0.3s;
+    }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Обними меня</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <main class="app">
+
+        <h1 id="app-title">Обними меня</h1>
+
+        <p id="subtitle">
+            Немного тепла на расстоянии
+        </p>
+
+        <div class="languages">
+            <button data-lang="ru" class="active">
+                Русский
+            </button>
+
+            <button data-lang="zh">
+                中文
+            </button>
+
+            <button data-lang="code">
+                Code
+            </button>
+        </div>
+
+        <button id="sound-toggle">
+            Звук: вкл.
+        </button>
+
+        <div class="actions">
+
+            <button data-action="hug">
+                <span class="action-name">Обнять</span>
+                <span class="action-status">
+                    Нажми, чтобы отправить
+                </span>
+            </button>
+
+            <button data-action="cuddle">
+                <span class="action-name">Обниматься</span>
+                <span class="action-status">
+                    Удерживай, чтобы обняться
+                </span>
+            </button>
+
+            <button data-action="meow">
+                <span class="action-name">Мяукнуть</span>
+                <span class="action-status">
+                    Нажми, чтобы отправить
+                </span>
+            </button>
+
+            <button data-action="purr">
+                <span class="action-name">Мурчать</span>
+                <span class="action-status">
+                    Нажми, чтобы отправить
+                </span>
+            </button>
+
+            <button data-action="pet">
+                <span class="action-name">
+                    Погладить по голове
+                </span>
+
+                <span class="action-status">
+                    Нажми, чтобы отправить
+                </span>
+            </button>
+
+        </div>
+
+        <div id="status" aria-live="polite"></div>
+
+        <div class="local-note">
+            Локальный режим — тестирование действий
+        </div>
+
+    </main>
+
+    <div id="effect" aria-hidden="true"></div>
+
+</body>
+
+</html>

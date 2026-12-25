@@ -1,4 +1,3 @@
-
 let currentLanguage = "ru";
 let soundEnabled = true;
 let audioContext = null;
@@ -21,10 +20,24 @@ const isTelegramApp = Boolean(telegramInitData);
 // BACKEND CONNECTION
 // =========================
 
-const BACKEND_WS_URL = "wss://hug.tvxrossinka.com/ws";
+const BACKEND_WS_URL = "wss://bell-placed-informal-gage.trycloudflare.com/ws";
 
 let backendSocket = null;
 let backendAuthenticated = false;
+
+const CLIENT_TO_SERVER_ACTION = {
+    hug: "hug",
+    meow: "meow",
+    purr: "purr",
+    pet: "head_pat"
+};
+
+const SERVER_TO_CLIENT_ACTION = {
+    hug: "hug",
+    meow: "meow",
+    purr: "purr",
+    head_pat: "pet"
+};
 
 function connectBackend() {
 
@@ -76,6 +89,41 @@ function connectBackend() {
 
         if (data.type === "error") {
             console.error("Ошибка backend:", data.error);
+            return;
+        }
+
+        if (data.type === "action") {
+
+            const ev = data.event;
+
+            if (ev && ev.action) {
+                handleIncomingAction(ev.action);
+            }
+
+            return;
+        }
+
+        if (data.type === "pending_events") {
+
+            if (Array.isArray(data.events)) {
+                data.events.forEach(ev => {
+                    if (ev && ev.action) {
+                        handleIncomingAction(ev.action);
+                    }
+                });
+            }
+
+            return;
+        }
+
+        if (data.type === "action_sent") {
+
+            console.info(
+                "Действие отправлено. Доставлено:",
+                data.delivered
+            );
+
+            return;
         }
 
     });
@@ -93,6 +141,52 @@ function connectBackend() {
         console.error("Ошибка соединения с backend", error);
 
     });
+}
+
+function sendActionToBackend(action) {
+
+    if (
+        !backendSocket ||
+        backendSocket.readyState !== WebSocket.OPEN ||
+        !backendAuthenticated
+    ) {
+        console.warn("Backend не подключён, действие не отправлено:", action);
+        return false;
+    }
+
+    const serverAction = CLIENT_TO_SERVER_ACTION[action];
+
+    if (!serverAction) {
+        console.warn("Неизвестное действие для сервера:", action);
+        return false;
+    }
+
+    backendSocket.send(JSON.stringify({
+        type: "action",
+        action: serverAction,
+        payload: null
+    }));
+
+    return true;
+}
+
+function handleIncomingAction(serverAction) {
+
+    const clientAction = SERVER_TO_CLIENT_ACTION[serverAction];
+
+    if (!clientAction) {
+        console.warn("Неизвестное действие от сервера:", serverAction);
+        return;
+    }
+
+    showEffect(clientAction);
+    playActionSound(clientAction);
+
+    statusElement.textContent =
+        translations[currentLanguage].actions[clientAction] +
+        " — " +
+        translations[currentLanguage].completed;
+
 }
 
 const pendingActions = new Set();
@@ -618,6 +712,8 @@ function handleAction(button) {
 
     playActionSound(action);
 
+    sendActionToBackend(action);
+
     if (pendingActions.has(action)) {
 
         pendingActions.delete(action);
@@ -945,3 +1041,4 @@ setInterval(() => {
 ========================= */
 
 updateLanguage();
+connectBackend();

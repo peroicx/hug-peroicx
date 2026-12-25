@@ -1,6 +1,99 @@
+
 let currentLanguage = "ru";
 let soundEnabled = true;
 let audioContext = null;
+
+// =========================
+// TELEGRAM MINI APP
+// =========================
+
+const telegram = window.Telegram?.WebApp || null;
+
+if (telegram) {
+    telegram.ready();
+    telegram.expand();
+}
+
+const telegramInitData = telegram?.initData || "";
+const isTelegramApp = Boolean(telegramInitData);
+
+// =========================
+// BACKEND CONNECTION
+// =========================
+
+const BACKEND_WS_URL = "wss://hug.tvxrossinka.com/ws";
+
+let backendSocket = null;
+let backendAuthenticated = false;
+
+function connectBackend() {
+
+    if (!isTelegramApp) {
+        console.info("Ожидается запуск через Telegram Mini App");
+        return;
+    }
+
+    if (
+        backendSocket &&
+        (
+            backendSocket.readyState === WebSocket.OPEN ||
+            backendSocket.readyState === WebSocket.CONNECTING
+        )
+    ) {
+        return;
+    }
+
+    backendSocket = new WebSocket(BACKEND_WS_URL);
+
+    backendSocket.addEventListener("open", () => {
+
+        backendSocket.send(JSON.stringify({
+            type: "auth",
+            initData: telegramInitData
+        }));
+
+    });
+
+    backendSocket.addEventListener("message", event => {
+
+        let data;
+
+        try {
+            data = JSON.parse(event.data);
+        } catch {
+            console.error("Получено некорректное сообщение сервера");
+            return;
+        }
+
+        if (data.type === "authenticated") {
+
+            backendAuthenticated = true;
+
+            console.info("Telegram-авторизация успешна");
+
+            return;
+        }
+
+        if (data.type === "error") {
+            console.error("Ошибка backend:", data.error);
+        }
+
+    });
+
+    backendSocket.addEventListener("close", () => {
+
+        backendAuthenticated = false;
+
+        console.warn("Соединение с backend закрыто");
+
+    });
+
+    backendSocket.addEventListener("error", error => {
+
+        console.error("Ошибка соединения с backend", error);
+
+    });
+}
 
 const pendingActions = new Set();
 
@@ -183,9 +276,6 @@ function updateLanguage() {
 
     document.getElementById("subtitle")
         .textContent = t.subtitle;
-
-    document.querySelector(".local-note")
-        .textContent = t.local;
 
     languageButtons.forEach(button => {
 

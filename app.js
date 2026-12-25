@@ -20,7 +20,7 @@ const isTelegramApp = Boolean(telegramInitData);
 // BACKEND CONNECTION
 // =========================
 
-const BACKEND_WS_URL = "wss://bell-placed-informal-gage.trycloudflare.com/ws";
+const BACKEND_WS_URL = "wss://lung-texture-portraits-lane.trycloudflare.com/ws";
 
 let backendSocket = null;
 let backendAuthenticated = false;
